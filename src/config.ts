@@ -1,6 +1,11 @@
 // Нативное приложение Tauri: окно приложения, а не вкладка браузера
 export const IS_TAURI = "__TAURI_INTERNALS__" in window;
 
+// Базовый путь приложения: "/" при локальном запуске и в Tauri, "/tire-braking-frontend/" в GitHub Pages
+export const BASE_URL = import.meta.env.BASE_URL;
+// Демонстрационная версия в GitHub Pages: бэкенда там нет, гость видит mock-услуги
+export const IS_PAGES = BASE_URL !== "/";
+
 // IP компьютера с бэкендом в локальной сети (не localhost). Узнать: ipconfig getifaddr en0
 export const BACKEND_IP = "172.16.226.48";
 
@@ -21,8 +26,8 @@ export const POLL_INTERVAL = 2000;
 export const SEARCH_THRESHOLD = 0.6;
 export const SEARCH_TOP_K = 3;
 
-export const DEFAULT_IMAGE = "/DefaultImage.jpg";
-export const DEFAULT_MODEL = "/DefaultModel.glb";
+export const DEFAULT_IMAGE = BASE_URL + "DefaultImage.jpg";
+export const DEFAULT_MODEL = BASE_URL + "DefaultModel.glb";
 
 const S3_ORIGIN = "http://localhost:9000";
 
@@ -31,6 +36,8 @@ const S3_ORIGIN = "http://localhost:9000";
 // файл с веб-сервиса (/static/...) — через прокси или по IP
 export const mediaUrl = (url: string | undefined, fallback: string): string => {
   if (!url) return fallback;
+  // изображения mock-услуг лежат в проекте (public/mock), а не на веб-сервисе
+  if (url.startsWith("/mock/")) return BASE_URL + url.slice(1);
   if (url.startsWith(S3_ORIGIN)) return S3_BASE_URL + url.slice(S3_ORIGIN.length);
   if (url.startsWith("/")) return API_BASE_URL + url;
   return url;

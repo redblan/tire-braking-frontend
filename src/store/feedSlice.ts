@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { api } from "../api";
+import { IS_PAGES } from "../config";
 import { TIRE_CONDITIONS_MOCK } from "../modules/mock";
 import { FeedItem, toFeedItem } from "../modules/tireApi";
 import type { RootState } from "./index";
@@ -59,8 +60,8 @@ export const fetchFeedItem = createAsyncThunk<FeedResult, FeedQuery, { state: Ro
       return { item: toFeedItem(response.data), fromMock: false };
     } catch (error) {
       const status = (error as { response?: { status?: number } }).response?.status;
-      // бэкенд недоступен (нет ответа или ошибка прокси): гость видит mock-услуги
-      if ((!status || status >= 500) && !getState().auth.isAuthenticated) {
+      // бэкенд недоступен (нет ответа, ошибка прокси или демонстрационная версия в GitHub Pages): гость видит mock-услуги
+      if ((IS_PAGES || !status || status >= 500) && !getState().auth.isAuthenticated) {
         const item = mockFeedItem(query);
         if (item) return { item, fromMock: true };
       }

@@ -4,13 +4,13 @@ import { FeedPage } from "./pages/FeedPage";
 import { DetailPage } from "./pages/DetailPage";
 import { AddPage } from "./pages/AddPage";
 import { LoginPage } from "./pages/LoginPage";
-import { IS_TAURI } from "./config";
+import { BASE_URL, IS_TAURI } from "./config";
 import { ROUTES } from "./Routes";
 import { AppLayout } from "./AppLayout";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASE_URL}>
       <Routes>
         <Route element={<AppLayout />}>
           <Route path={ROUTES.TILES} element={<TilesPage />} />

@@ -28,8 +28,9 @@ export const AppLayout: FC = () => {
   // Лента сессии (100 случайных услуг в Redis) формируется при загрузке приложения:
   // первый запрос ленты создаёт её на бэкенде. Страница ленты делает этот запрос сама
   useEffect(() => {
-    // (в нативном приложении ленты нет)
-    if (!IS_TAURI && !location.pathname.startsWith(ROUTES.FEED)) {
+    // (в нативном приложении ленты нет; «Подробнее» по прямой ссылке тоже запрашивает свою услугу методом ленты)
+    const pageAsksFeed = [ROUTES.FEED, ROUTES.DETAIL].some((route) => location.pathname.startsWith(route));
+    if (!IS_TAURI && !pageAsksFeed) {
       dispatch(fetchFeedItem({}));
     }
     // только при загрузке приложения

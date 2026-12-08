@@ -11,6 +11,17 @@ npm install
 npm run dev      # http://localhost:3000
 ```
 
+## GitHub Pages
+
+Демонстрационная версия: https://redblan.github.io/tire-braking-frontend/ — бэкенда в GitHub Pages нет, поэтому гость видит mock-услуги.
+
+```bash
+npm run build:pages   # сборка с базовым путём /tire-braking-frontend/ и 404.html для прямых ссылок
+npm run deploy        # gh-pages: папка dist публикуется в ветку gh-pages
+```
+
+Базовый путь приложение берёт из `import.meta.env.BASE_URL` (`src/config.ts`): он подставляется в `basename` роутера и в ссылки на файлы из `public`. Обычная сборка `npm run build` (её использует Tauri) остаётся с путём `/`.
+
 ## Связь с бэкендом
 
 - **Прокси Vite** (`vite.config.ts`): `/api` и `/static` → веб-сервис `http://localhost:8080`, `/brakes` → S3 (Minio) `http://localhost:9000`. Браузер обращается только к адресу фронтенда, ограничения CORS нет.
