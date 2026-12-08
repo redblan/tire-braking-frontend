@@ -15,11 +15,11 @@ function App() {
         <Route element={<AppLayout />}>
           <Route path={ROUTES.TILES} element={<TilesPage />} />
           <Route path={`${ROUTES.DETAIL}/:id`} element={<DetailPage />} />
-          {/* нативное приложение — интерфейс гостя из двух страниц: список услуг и «Подробнее» */}
+          <Route path={ROUTES.FEED} element={<FeedPage />} />
+          <Route path={`${ROUTES.FEED}/:id`} element={<FeedPage />} />
+          {/* нативное приложение — интерфейс гостя (лента и плитка): без добавления и входа */}
           {!IS_TAURI && (
             <>
-              <Route path={ROUTES.FEED} element={<FeedPage />} />
-              <Route path={`${ROUTES.FEED}/:id`} element={<FeedPage />} />
               <Route path={ROUTES.ADD} element={<AddPage />} />
               <Route path={ROUTES.LOGIN} element={<LoginPage />} />
             </>

@@ -2,7 +2,7 @@ import "./DetailPage.css";
 import { FC, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Button } from "react-bootstrap";
-import { DEFAULT_IMAGE, IS_TAURI, mediaUrl } from "../config";
+import { DEFAULT_IMAGE, mediaUrl } from "../config";
 import { ROUTES } from "../Routes";
 import { useAppDispatch, useAppSelector } from "../store";
 import { fetchFeedItem } from "../store/feedSlice";
@@ -26,7 +26,7 @@ export const DetailPage: FC = () => {
 
   if (!item) {
     return (
-      <div className="detailLoader">{feed.notFound && !feed.loading && "Услуга не найдена"}</div>
+      <div className="detailLoader">{feed.notFound && !feed.loading && "Условие торможения не найдено"}</div>
     );
   }
 
@@ -42,11 +42,6 @@ export const DetailPage: FC = () => {
         }}
       />
       <div className="detailBody">
-        {IS_TAURI && (
-          <button type="button" className="detailBack" onClick={() => navigate(ROUTES.TILES)}>
-            ‹ Список услуг
-          </button>
-        )}
         <h1 className="detailTitle">{item.name}</h1>
         <p className="detailDescription">{item.description}</p>
         <p className="detailDescriptionEn">{item.description_en}</p>
@@ -58,9 +53,7 @@ export const DetailPage: FC = () => {
           <span>Сцепление покрытия (mu_surface)</span>
           <b>{item.mu_surface.toFixed(2)}</b>
         </div>
-        {!IS_TAURI && (
-          <Button onClick={() => navigate(`${ROUTES.FEED}/${item.id}`)}>Открыть в ленте</Button>
-        )}
+        <Button onClick={() => navigate(`${ROUTES.FEED}/${item.id}`)}>Открыть в ленте</Button>
       </div>
     </div>
   );

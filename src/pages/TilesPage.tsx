@@ -165,7 +165,7 @@ export const TilesPage: FC = () => {
       ) : (
         <>
           <div className="tilesInfo">
-            Найдено услуг: {total.toLocaleString("ru-RU")}
+            Найдено условий торможения: {total.toLocaleString("ru-RU")}
             {fromMock && " (mock, бэкенд недоступен)"}
           </div>
 

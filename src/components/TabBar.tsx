@@ -5,11 +5,12 @@ import { ROUTES, ROUTE_LABELS } from "../Routes";
 
 interface Props {
   isAuthenticated: boolean;
+  guestOnly?: boolean; // интерфейс гостя (нативное приложение): «Добавление» и «Вход» недоступны
   onLogout: () => void;
 }
 
 // Нижняя панель: лента, добавление, плитка и Вход (после авторизации — Выход)
-export const TabBar: FC<Props> = ({ isAuthenticated, onLogout }) => {
+export const TabBar: FC<Props> = ({ isAuthenticated, guestOnly = false, onLogout }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -22,6 +23,8 @@ export const TabBar: FC<Props> = ({ isAuthenticated, onLogout }) => {
 
   const itemClass = (active: boolean) =>
     `tabBarItem ${active ? "tabBarItemActive" : ""}`;
+  const guestClass = (active: boolean) =>
+    `${itemClass(active)} ${guestOnly ? "tabBarItemDisabled" : ""}`;
 
   return (
     <nav className="tabBar">
@@ -29,7 +32,7 @@ export const TabBar: FC<Props> = ({ isAuthenticated, onLogout }) => {
         <span className="tabBarIcon">▶</span>
         {ROUTE_LABELS.FEED}
       </button>
-      <button type="button" className={itemClass(isAdd)} onClick={() => navigate(ROUTES.ADD)}>
+      <button type="button" className={guestClass(isAdd)} disabled={guestOnly} onClick={() => navigate(ROUTES.ADD)}>
         <span className="tabBarIcon">+</span>
         {ROUTE_LABELS.ADD}
       </button>
@@ -43,7 +46,7 @@ export const TabBar: FC<Props> = ({ isAuthenticated, onLogout }) => {
           Выход
         </button>
       ) : (
-        <button type="button" className={itemClass(isLogin)} onClick={() => navigate(ROUTES.LOGIN)}>
+        <button type="button" className={guestClass(isLogin)} disabled={guestOnly} onClick={() => navigate(ROUTES.LOGIN)}>
           <span className="tabBarIcon">→</span>
           {ROUTE_LABELS.LOGIN}
         </button>

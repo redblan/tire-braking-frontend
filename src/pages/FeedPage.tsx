@@ -32,7 +32,7 @@ export const FeedPage: FC = () => {
   }, [dispatch, item, fromMock, pollTick]);
 
   if (notFound && !loading) {
-    return <div className="feedLoader">Услуга не найдена</div>;
+    return <div className="feedLoader">Условие торможения не найдено</div>;
   }
   if (!item) {
     return <div className="feedLoader" />;

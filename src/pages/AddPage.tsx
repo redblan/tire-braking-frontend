@@ -36,7 +36,7 @@ export const AddPage: FC = () => {
   if (!isAuthenticated) {
     return (
       <div className="addPage">
-        <Alert variant="warning">Добавлять услуги может только авторизованный пользователь.</Alert>
+        <Alert variant="warning">Добавлять условия торможения может только авторизованный пользователь.</Alert>
         <Button onClick={() => navigate(ROUTES.LOGIN)}>Войти</Button>
       </div>
     );

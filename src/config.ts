@@ -6,14 +6,16 @@ export const BASE_URL = import.meta.env.BASE_URL;
 // Демонстрационная версия в GitHub Pages: бэкенда там нет, гость видит mock-услуги
 export const IS_PAGES = BASE_URL !== "/";
 
-// IP компьютера с бэкендом в локальной сети (не localhost). Узнать: ipconfig getifaddr en0
-export const BACKEND_IP = "172.16.226.48";
+// IP компьютера в локальной сети (не localhost): на нём запущены сервер Vite с обратным прокси и бэкенд.
+// Узнать: ipconfig getifaddr en0
+export const BACKEND_IP = "172.16.237.253";
 
-// Адрес веб-сервиса и S3 (Minio).
-// В браузере пусто: запросы идут на адрес фронтенда и дальше через прокси Vite.
-// Собранное приложение Tauri прокси не имеет, поэтому обращается к бэкенду напрямую по IP локальной сети
-export const API_BASE_URL = IS_TAURI ? `http://${BACKEND_IP}:8080` : "";
-export const S3_BASE_URL = IS_TAURI ? `http://${BACKEND_IP}:9000` : "";
+// Адрес обратного прокси Vite (vite.config.ts): /api и /static -> веб-сервис :8080, /brakes -> S3 (Minio) :9000.
+// В браузере пусто: запросы идут на тот адрес, с которого открыт фронтенд (localhost или IP компьютера с телефона).
+// У собранного приложения Tauri своего сервера нет, поэтому оно обращается к прокси по IP локальной сети
+export const PROXY_URL = IS_TAURI ? `http://${BACKEND_IP}:3000` : "";
+export const API_BASE_URL = PROXY_URL;
+export const S3_BASE_URL = PROXY_URL;
 
 // сколько карточек на одной странице плитки
 export const PAGE_LIMIT = 10;
@@ -32,8 +34,8 @@ export const DEFAULT_MODEL = BASE_URL + "DefaultModel.glb";
 const S3_ORIGIN = "http://localhost:9000";
 
 // Ссылка на файл услуги: пустая — файл по умолчанию из проекта;
-// ссылка на Minio (http://localhost:9000/brakes/...) — в браузере /brakes/... через прокси, в Tauri — по IP;
-// файл с веб-сервиса (/static/...) — через прокси или по IP
+// ссылка на Minio (http://localhost:9000/brakes/...) — /brakes/... через прокси (в Tauri — прокси по IP);
+// файл с веб-сервиса (/static/...) — тоже через прокси
 export const mediaUrl = (url: string | undefined, fallback: string): string => {
   if (!url) return fallback;
   // изображения mock-услуг лежат в проекте (public/mock), а не на веб-сервисе

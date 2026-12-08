@@ -28,9 +28,9 @@ export const AppLayout: FC = () => {
   // Лента сессии (100 случайных услуг в Redis) формируется при загрузке приложения:
   // первый запрос ленты создаёт её на бэкенде. Страница ленты делает этот запрос сама
   useEffect(() => {
-    // (в нативном приложении ленты нет; «Подробнее» по прямой ссылке тоже запрашивает свою услугу методом ленты)
+    // («Подробнее» по прямой ссылке тоже запрашивает своё условие торможения методом ленты)
     const pageAsksFeed = [ROUTES.FEED, ROUTES.DETAIL].some((route) => location.pathname.startsWith(route));
-    if (!IS_TAURI && !pageAsksFeed) {
+    if (!pageAsksFeed) {
       dispatch(fetchFeedItem({}));
     }
     // только при загрузке приложения
@@ -56,19 +56,6 @@ export const AppLayout: FC = () => {
 
   return (
     <div className="appShell">
-      {IS_TAURI && (
-        <header className="nativeHeader">
-          <div className="nativeBrand">
-            <span className="nativeLogo" />
-            <span className="nativeTitle">BrakePath</span>
-            <span className="nativeSubtitle">Расчёт тормозного пути</span>
-          </div>
-          <div className="nativeServer" title="Адрес веб-сервиса в локальной сети">
-            <span className="nativeServerDot" />
-            {API_BASE_URL}
-          </div>
-        </header>
-      )}
       <main className="appContent">
         <Outlet />
       </main>
@@ -77,7 +64,8 @@ export const AppLayout: FC = () => {
           <Spinner animation="border" variant="light" />
         </div>
       )}
-      {!IS_TAURI && <TabBar isAuthenticated={isAuthenticated} onLogout={handleLogout} />}
+      {/* нативное приложение — интерфейс гостя: в нижней панели доступны только «Лента» и «Плитка» */}
+      <TabBar isAuthenticated={isAuthenticated} guestOnly={IS_TAURI} onLogout={handleLogout} />
     </div>
   );
 };

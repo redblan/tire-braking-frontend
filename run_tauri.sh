@@ -31,10 +31,10 @@ fi
 echo "IP компьютера: $IP"
 sed -i '' -E "s/(export const BACKEND_IP = \")[^\"]*/\1$IP/" src/config.ts
 grep -n "BACKEND_IP = " src/config.ts
-echo "--- бэкенд по IP (должен быть запущен: go run ./cmd/tire-braking)"
-curl -s -m 5 -o /dev/null -w 'API  http://'"$IP"':8080 -> HTTP %{http_code}\n' "http://$IP:8080/api/tire-conditions?limit=1" || echo "API ПО IP НЕДОСТУПЕН"
-curl -s -m 5 -D - -o /dev/null -H 'Origin: tauri://localhost' "http://$IP:8080/api/tire-conditions?limit=1" | grep -i "access-control-allow-origin" || echo "НЕТ ЗАГОЛОВКА CORS: перезапусти бэкенд"
-curl -s -m 5 "http://$IP:8080/api/tire-conditions?limit=1" | grep -o '"description_en":"[^"]*"' || echo "В ОТВЕТЕ НЕТ description_en: сначала bash run_dops.sh в бэкенде и перезапуск сервера"
+echo "--- прокси Vite по IP (должны быть запущены бэкенд: go run ./cmd/tire-braking и фронтенд: npm run dev)"
+curl -s -m 5 -o /dev/null -w 'API  http://'"$IP"':3000 -> HTTP %{http_code}\n' "http://$IP:3000/api/tire-conditions?limit=1" || echo "ПРОКСИ ПО IP НЕДОСТУПЕН: запусти npm run dev в отдельном окне терминала"
+curl -s -m 5 -D - -o /dev/null -H 'Origin: tauri://localhost' "http://$IP:3000/api/tire-conditions?limit=1" | grep -i "access-control-allow-origin" || echo "НЕТ ЗАГОЛОВКА CORS: перезапусти бэкенд"
+curl -s -m 5 "http://$IP:3000/api/tire-conditions?limit=1" | grep -o '"description_en":"[^"]*"' || echo "В ОТВЕТЕ НЕТ description_en: сначала bash run_dops.sh в бэкенде и перезапуск сервера"
 
 step "2. Зависимости"
 npm install --no-audit --no-fund || exit 1
